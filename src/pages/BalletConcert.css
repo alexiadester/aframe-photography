@@ -7,6 +7,41 @@
   margin: 0.75rem auto 0;
 }
 
+.ballet-order {
+  max-width: 34rem;
+  margin: 1.5rem auto 0.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--blush);
+  border-radius: 12px;
+}
+
+.ballet-order p {
+  margin: 0 0 0.4rem;
+  color: var(--text);
+}
+
+.ballet-order__price {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  color: var(--forest-dark);
+}
+
+.ballet-order__price strong {
+  font-weight: 600;
+}
+
+.ballet-order__how a {
+  color: var(--forest);
+  font-weight: 500;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.ballet-order__btn {
+  margin-top: 0.6rem;
+}
+
 .ballet-header__count {
   font-size: 0.85rem;
   letter-spacing: 0.06em;

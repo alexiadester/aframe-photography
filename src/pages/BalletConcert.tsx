@@ -5,7 +5,9 @@ import './BalletConcert.css'
 // Private proofing gallery. Not linked from the menu and hidden from search
 // engines, so only people with the link can find it.
 
-const EMAIL = 'info@aframephotography.co.za'
+const PRICE_PER_PHOTO = 10 // Rand
+const WHATSAPP_DISPLAY = '083 600 2843'
+const WHATSAPP_INTL = '27836002843' // same number in international format for wa.me links
 const STORAGE_KEY = 'aframe-ballet-selection'
 
 const pad = (n: number) => String(n).padStart(3, '0')
@@ -128,10 +130,11 @@ export default function BalletConcert() {
   }
 
   const numbersText = sortedSelection.join(', ')
-  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(
-    'Ballet Concert photo order',
-  )}&body=${encodeURIComponent(
-    `Hi Alexia,\n\nI would like to order the following ballet concert photos:\n${numbersText}\n\nMy name:\nMy phone number:\n`,
+  const whatsappOrder = `https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(
+    `Hi Alexia, I would like to order the following ballet concert photos (${selected.length} x R${PRICE_PER_PHOTO} = R${selected.length * PRICE_PER_PHOTO}):\n${numbersText}`,
+  )}`
+  const whatsappGeneral = `https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(
+    'Hi Alexia, I would like to order the following ballet concert photos: ',
   )}`
 
   const copyNumbers = async () => {
@@ -155,9 +158,25 @@ export default function BalletConcert() {
           <p className="ballet-header__intro">
             Browse the photos below and note the numbers of the ones you love. Tap a photo
             to view it full screen and swipe to flick through. You can also tap the heart
-            on any photo to add it to your list, then send me your numbers by email or
-            message to place your order.
+            on any photo to add it to your list.
           </p>
+
+          <div className="ballet-order">
+            <p className="ballet-order__price">
+              Photos are <strong>R{PRICE_PER_PHOTO} per photo</strong>.
+            </p>
+            <p className="ballet-order__how">
+              To order, WhatsApp Alexia on{' '}
+              <a href={whatsappGeneral} target="_blank" rel="noreferrer">
+                {WHATSAPP_DISPLAY}
+              </a>{' '}
+              with the numbers of the photos you would like.
+            </p>
+            <a className="btn ballet-order__btn" href={whatsappGeneral} target="_blank" rel="noreferrer">
+              WhatsApp Alexia
+            </a>
+          </div>
+
           <p className="ballet-header__count">{photos.length} photos</p>
         </div>
       </section>
@@ -196,7 +215,8 @@ export default function BalletConcert() {
         <div className="ballet-selbar" role="region" aria-label="Your selected photos">
           <div className="ballet-selbar__text">
             <strong>
-              {selected.length} photo{selected.length === 1 ? '' : 's'} selected
+              {selected.length} photo{selected.length === 1 ? '' : 's'} selected, R
+              {selected.length * PRICE_PER_PHOTO}
             </strong>
             <span>{numbersText}</span>
           </div>
@@ -204,8 +224,8 @@ export default function BalletConcert() {
             <button className="btn btn--small btn--outline" onClick={copyNumbers}>
               {copied ? 'Copied!' : 'Copy numbers'}
             </button>
-            <a className="btn btn--small" href={mailto}>
-              Email my order
+            <a className="btn btn--small" href={whatsappOrder} target="_blank" rel="noreferrer">
+              WhatsApp my order
             </a>
             <button
               className="ballet-selbar__clear"
