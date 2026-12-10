@@ -5,6 +5,7 @@ import Gallery from './pages/Gallery'
 import About from './pages/About'
 import Packages from './pages/Packages'
 import Contact from './pages/Contact'
+import BalletConcert from './pages/BalletConcert'
 
 function App() {
   return (
@@ -16,6 +17,8 @@ function App() {
           <Route path="about" element={<About />} />
           <Route path="packages" element={<Packages />} />
           <Route path="contact" element={<Contact />} />
+          {/* Private link, not shown in the menu */}
+          <Route path="balletconcert" element={<BalletConcert />} />
         </Route>
       </Routes>
     </BrowserRouter>
