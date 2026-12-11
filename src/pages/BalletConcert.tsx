@@ -33,6 +33,16 @@ export default function BalletConcert() {
   const [active, setActive] = useState<number | null>(null)
   const [selected, setSelected] = useState<number[]>(loadSelection)
   const [copied, setCopied] = useState(false)
+  const [posterOpen, setPosterOpen] = useState(false)
+
+  useEffect(() => {
+    if (!posterOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPosterOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [posterOpen])
   const touchStart = useRef<{ x: number; y: number } | null>(null)
 
   // Keep this page out of search results.
@@ -155,6 +165,19 @@ export default function BalletConcert() {
         <div className="container text-center">
           <span className="eyebrow">Ballet Concert</span>
           <h1>28 November 2026</h1>
+
+          <button
+            className="showcase-credit"
+            onClick={() => setPosterOpen(true)}
+            aria-label="View the Ballet Showcase 2026 poster"
+          >
+            <img
+              src="/ballet-photos/showcase-poster-small.jpg"
+              alt="Andrea Khoury Studio of Dancing, Ballet Showcase 2026 poster"
+              width={480}
+              height={681}
+            />
+          </button>
           <p className="ballet-header__intro">
             Browse the photos below and note the numbers of the ones you love. Tap a photo
             to view it full screen and swipe to flick through. You can also tap the heart
@@ -236,6 +259,24 @@ export default function BalletConcert() {
               Clear
             </button>
           </div>
+        </div>
+      )}
+
+      {posterOpen && (
+        <div
+          className="poster-view"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Ballet Showcase 2026 poster"
+          onClick={() => setPosterOpen(false)}
+        >
+          <button className="viewer__close poster-view__close" aria-label="Close">
+            &times;
+          </button>
+          <img
+            src="/ballet-photos/showcase-poster.jpg"
+            alt="Andrea Khoury Studio of Dancing, Ballet Showcase 2026 poster"
+          />
         </div>
       )}
 

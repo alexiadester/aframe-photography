@@ -2,6 +2,59 @@
   padding-top: 3rem;
 }
 
+/* Organiser credit: small poster thumbnail + event name */
+.showcase-credit {
+  display: block;
+  margin: 0.5rem auto 0.75rem;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: zoom-in;
+  transition: transform 0.15s ease;
+}
+
+.showcase-credit:hover {
+  transform: translateY(-2px);
+}
+
+.showcase-credit img {
+  width: 144px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+@media (min-width: 640px) {
+  .showcase-credit img {
+    width: 192px;
+  }
+}
+
+.poster-view {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  background: rgba(17, 17, 17, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1rem 1.5rem;
+  cursor: zoom-out;
+}
+
+.poster-view img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.poster-view__close {
+  position: absolute;
+  top: calc(0.5rem + env(safe-area-inset-top));
+  right: 0.75rem;
+}
+
 .ballet-header__intro {
   max-width: 60ch;
   margin: 0.75rem auto 0;
